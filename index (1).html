@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الاسمرية للمنتجات الطبيعية</title>
+<meta name="description" content="الاسمرية – صابون طبيعي وخلطات تفتيح وتقشير بمكونات طبيعية لبشرة مشرقة ونضرة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+        colors: {
+          brand:  { DEFAULT: '#B8205F', dark: '#7E1244', light: '#E0457F' },
+          plum:   '#2A0B1E',
+          gold:   { DEFAULT: '#F2B632', dark: '#D99A12' },
+          cream:  '#FFF7EE',
+          rose:   '#FCE4EE'
+        }
+      }
+    }
+  }
+</script>
+<style>
+  :root{ --brand:#B8205F; --brand-dark:#7E1244; --plum:#2A0B1E; --gold:#F2B632; --cream:#FFF7EE; --rose:#FCE4EE; }
+  html{scroll-behavior:smooth}
+  body{font-family:'Cairo',sans-serif;background:var(--cream);color:#3a2230}
+  section{scroll-margin-top:84px}
+  .hero-bg{
+    background:
+      radial-gradient(circle at 15% 30%, rgba(242,182,50,.22), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(224,69,127,.30), transparent 50%),
+      linear-gradient(135deg, var(--plum) 0%, #4a0f31 55%, var(--brand-dark) 100%);
+  }
+  .grad-gold{background:linear-gradient(135deg,#F7CB5A,#E8A410)}
+  .btn-gold{background:linear-gradient(135deg,#F7CB5A,#E8A410);color:#2A0B1E;font-weight:800;transition:.25s}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(242,182,50,.45)}
+  .btn-outline{border:2px solid rgba(255,255,255,.55);color:#fff;font-weight:700;transition:.25s}
+  .btn-outline:hover{background:#fff;color:var(--brand-dark)}
+  .card{transition:.3s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(126,18,68,.18)}
+  .title-bar{width:70px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--brand));margin:12px auto 0}
+  .float{animation:float 6s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .reveal{opacity:0;transform:translateY(24px);transition:.7s}
+  .reveal.show{opacity:1;transform:none}
+  input,select,textarea{font-family:'Cairo',sans-serif}
+  #mobileMenu{display:none}
+  #mobileMenu.open{display:block}
+</style>
+</head>
+<body>
+
+<!-- ========== الهيدر ========== -->
+<header class="fixed top-0 inset-x-0 z-50 bg-plum/95 backdrop-blur border-b border-gold/30">
+  <div class="max-w-6xl mx-auto px-4 h-[72px] flex items-center justify-between">
+    <a href="#home" class="flex items-center gap-3">
+      <img src="logo.png" alt="شعار الاسمرية" class="h-11 w-auto" onerror="this.style.display='none'">
+      <span class="text-gold font-extrabold text-xl">الاسمرية</span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-7 text-white/90 font-semibold text-sm">
+      <a href="#home" class="hover:text-gold transition">الرئيسية</a>
+      <a href="#products" class="hover:text-gold transition">منتجاتنا</a>
+      <a href="#why" class="hover:text-gold transition">لماذا نحن</a>
+      <a href="#stats" class="hover:text-gold transition">إنجازاتنا</a>
+      <a href="#reviews" class="hover:text-gold transition">آراء العملاء</a>
+      <a href="#order" class="hover:text-gold transition">اطلب الآن</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="#order" class="btn-gold rounded-full px-5 py-2 text-sm hidden sm:inline-block">اطلب الآن</a>
+      <button id="menuBtn" class="lg:hidden text-white p-2" aria-label="القائمة">
+        <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h20M3 13h20M3 20h20"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="lg:hidden bg-plum border-t border-white/10 px-4 pb-4">
+    <a href="#home" class="block py-3 text-white/90 border-b border-white/10">الرئيسية</a>
+    <a href="#products" class="block py-3 text-white/90 border-b border-white/10">منتجاتنا</a>
+    <a href="#why" class="block py-3 text-white/90 border-b border-white/10">لماذا نحن</a>
+    <a href="#stats" class="block py-3 text-white/90 border-b border-white/10">إنجازاتنا</a>
+    <a href="#reviews" class="block py-3 text-white/90 border-b border-white/10">آراء العملاء</a>
+    <a href="#order" class="btn-gold block text-center rounded-full py-3 mt-3">اطلب الآن</a>
+  </div>
+</header>
+
+<!-- ========== البانر الرئيسي ========== -->
+<section id="home" class="hero-bg relative overflow-hidden pt-[72px]">
+  <div class="max-w-6xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+    <div class="text-center md:text-right">
+      <span class="inline-block text-gold border border-gold/50 rounded-full px-4 py-1 text-xs mb-5">منتجات طبيعية 100%</span>
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-[1.35]">
+        <span class="text-gold">بشرة مشرقة ونضرة</span><br>
+        <span class="text-white">بسرّ الطبيعة</span>
+      </h1>
+      <p class="text-white/75 mt-5 leading-8 max-w-md mx-auto md:mx-0">
+        صابون طبيعي وخلطات تفتيح وتقشير محضّرة بعناية من مكونات طبيعية آمنة، لتمنح بشرتك النقاء والنعومة.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-8 justify-center md:justify-start">
+        <a href="#products" class="btn-gold rounded-full px-7 py-3">استعرض المنتجات</a>
+        <a href="#order" class="btn-outline rounded-full px-7 py-3">اطلب الآن</a>
+      </div>
+    </div>
+
+    <!-- رسم: صابون وزهرة -->
+    <div class="flex justify-center">
+      <svg class="float w-full max-w-sm" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="200" cy="200" r="170" fill="rgba(255,255,255,.05)" stroke="rgba(242,182,50,.5)" stroke-width="1.5"/>
+        <circle cx="200" cy="200" r="125" fill="rgba(242,182,50,.07)" stroke="rgba(242,182,50,.35)" stroke-dasharray="4 6"/>
+        <!-- قوالب صابون -->
+        <rect x="120" y="255" width="160" height="42" rx="8" fill="#FFF7EE"/>
+        <rect x="120" y="255" width="160" height="10" rx="5" fill="#FCE4EE"/>
+        <rect x="132" y="208" width="136" height="42" rx="8" fill="#FFF1E0"/>
+        <rect x="132" y="208" width="136" height="10" rx="5" fill="#FCE4EE"/>
+        <rect x="146" y="161" width="108" height="42" rx="8" fill="#FFF7EE"/>
+        <rect x="146" y="161" width="108" height="10" rx="5" fill="#F7BBD2"/>
+        <!-- بتلات ورد -->
+        <g transform="translate(262 150)">
+          <circle r="30" fill="#E0457F"/>
+          <circle r="21" fill="#B8205F"/>
+          <circle r="11" fill="#F2B632"/>
+        </g>
+        <ellipse cx="120" cy="120" rx="14" ry="22" fill="#F7BBD2" transform="rotate(-30 120 120)"/>
+        <ellipse cx="295" cy="285" rx="12" ry="19" fill="#F7BBD2" transform="rotate(35 295 285)"/>
+        <ellipse cx="98" cy="262" rx="10" ry="16" fill="#E0457F" transform="rotate(20 98 262)"/>
+        <!-- نجوم لمعان -->
+        <path d="M95 185l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#F2B632"/>
+        <path d="M312 95l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#F2B632"/>
+      </svg>
+    </div>
+  </div>
+  <div class="h-1.5 grad-gold"></div>
+</section>
+
+<!-- ========== منتجاتنا ========== -->
+<section id="products" class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-12 reveal">
+      <h2 class="text-3xl font-extrabold text-brand-dark">أشهر منتجاتنا الطبيعية</h2>
+      <p class="text-gray-500 mt-2">اختر منتجك المفضل واطلبه مباشرة</p>
+      <div class="title-bar"></div>
+    </div>
+    <div id="prodGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </div>
+</section>
+
+<!-- ========== لماذا نحن ========== -->
+<section id="why" class="py-20 bg-cream">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-12 reveal">
+      <h2 class="text-3xl font-extrabold text-brand-dark">لماذا الاسمرية؟</h2>
+      <p class="text-gray-500 mt-2">أربع مزايا تجعل منتجاتنا خيارك الأول</p>
+      <div class="title-bar"></div>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="card reveal bg-white rounded-2xl p-6 text-center shadow-sm border border-rose">
+        <div class="w-14 h-14 mx-auto rounded-2xl grad-gold flex items-center justify-center text-2xl mb-4">🌿</div>
+        <h3 class="font-bold text-lg text-brand-dark">مكونات طبيعية</h3>
+        <p class="text-sm text-gray-500 mt-2 leading-7">زيوت وأعشاب نقية بدون مواد ضارة.</p>
+      </div>
+      <div class="card reveal bg-white rounded-2xl p-6 text-center shadow-sm border border-rose">
+        <div class="w-14 h-14 mx-auto rounded-2xl grad-gold flex items-center justify-center text-2xl mb-4">🤲</div>
+        <h3 class="font-bold text-lg text-brand-dark">صناعة يدوية</h3>
+        <p class="text-sm text-gray-500 mt-2 leading-7">تُحضّر بعناية على دفعات صغيرة للحفاظ على الجودة.</p>
+      </div>
+      <div class="card reveal bg-white rounded-2xl p-6 text-center shadow-sm border border-rose">
+        <div class="w-14 h-14 mx-auto rounded-2xl grad-gold flex items-center justify-center text-2xl mb-4">✨</div>
+        <h3 class="font-bold text-lg text-brand-dark">نتائج ملحوظة</h3>
+        <p class="text-sm text-gray-500 mt-2 leading-7">تفتيح وترطيب وتنعيم مع الاستخدام المنتظم.</p>
+      </div>
+      <div class="card reveal bg-white rounded-2xl p-6 text-center shadow-sm border border-rose">
+        <div class="w-14 h-14 mx-auto rounded-2xl grad-gold flex items-center justify-center text-2xl mb-4">🎁</div>
+        <h3 class="font-bold text-lg text-brand-dark">تغليف أنيق</h3>
+        <p class="text-sm text-gray-500 mt-2 leading-7">مناسب للإهداء ومتوفر عبر الطلب المباشر.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== شريط الأرقام ========== -->
+<section id="stats" class="hero-bg py-14 border-y-4 border-gold">
+  <div class="max-w-6xl mx-auto px-4 grid grid-cols-2 lg:grid-cols-4 gap-5 text-center">
+    <div class="bg-white/5 border border-white/10 rounded-2xl py-7">
+      <div class="text-4xl font-extrabold text-gold"><span class="count" data-to="100">0</span>%</div>
+      <div class="text-white/70 text-sm mt-1">مكونات طبيعية</div>
+    </div>
+    <div class="bg-white/5 border border-white/10 rounded-2xl py-7">
+      <div class="text-4xl font-extrabold text-gold"><span class="count" data-to="98">0</span>%</div>
+      <div class="text-white/70 text-sm mt-1">نسبة رضا العملاء</div>
+    </div>
+    <div class="bg-white/5 border border-white/10 rounded-2xl py-7">
+      <div class="text-4xl font-extrabold text-gold"><span class="count" data-to="500">0</span>+</div>
+      <div class="text-white font-bold">عميل</div>
+      <div class="text-white/70 text-sm">وثقوا بمنتجاتنا</div>
+    </div>
+    <div class="bg-white/5 border border-white/10 rounded-2xl py-7">
+      <div class="text-4xl font-extrabold text-gold"><span class="count" data-to="4">0</span></div>
+      <div class="text-white font-bold">منتجات</div>
+      <div class="text-white/70 text-sm">أساسية متنوعة</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== آراء العملاء ========== -->
+<section id="reviews" class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-12 reveal">
+      <h2 class="text-3xl font-extrabold text-brand-dark">آراء عملائنا</h2>
+      <p class="text-gray-500 mt-2">ماذا تقول عميلاتنا عن تجربتهن</p>
+      <div class="title-bar"></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="card reveal bg-cream rounded-2xl p-6 border border-rose">
+        <div class="text-5xl text-gold leading-none">“</div>
+        <p class="text-gray-600 leading-8 text-sm">صابون التفتيح لونه جميل ورائحته رائعة، لاحظت فرقاً في نضارة بشرتي.</p>
+        <div class="text-gold mt-3 tracking-widest">★★★★★</div>
+        <div class="font-bold text-brand-dark mt-2">سارة أحمد</div>
+        <div class="text-xs text-gray-400">أم درمان</div>
+      </div>
+      <div class="card reveal bg-cream rounded-2xl p-6 border border-rose">
+        <div class="text-5xl text-gold leading-none">“</div>
+        <p class="text-gray-600 leading-8 text-sm">المقشر الطبيعي لطيف على البشرة ويعطي نعومة واضحة من أول استخدام.</p>
+        <div class="text-gold mt-3 tracking-widest">★★★★★</div>
+        <div class="font-bold text-brand-dark mt-2">منى إبراهيم</div>
+        <div class="text-xs text-gray-400">الخرطوم بحري</div>
+      </div>
+      <div class="card reveal bg-cream rounded-2xl p-6 border border-rose">
+        <div class="text-5xl text-gold leading-none">“</div>
+        <p class="text-gray-600 leading-8 text-sm">تغليف جميل وخدمة محترمة، طلبت هدايا لصديقاتي وأعجبتهن كثيراً.</p>
+        <div class="text-gold mt-3 tracking-widest">★★★★★</div>
+        <div class="font-bold text-brand-dark mt-2">هدى عثمان</div>
+        <div class="text-xs text-gray-400">الخرطوم</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== نموذج الطلب ========== -->
+<section id="order" class="py-20 hero-bg">
+  <div class="max-w-3xl mx-auto px-4">
+    <div class="text-center mb-10 reveal">
+      <h2 class="text-3xl font-extrabold text-gold">اطلب منتجاتك الآن</h2>
+      <p class="text-white/70 mt-2">املأ البيانات وسنؤكد طلبك عبر واتساب</p>
+      <div class="title-bar"></div>
+    </div>
+
+    <form id="orderForm" class="reveal bg-white rounded-3xl p-6 md:p-8 shadow-2xl grid md:grid-cols-2 gap-5">
+      <div>
+        <label class="block text-sm font-bold text-brand-dark mb-1">الاسم الكامل</label>
+        <input id="fName" required type="text" placeholder="اكتبي اسمك" class="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20">
+      </div>
+      <div>
+        <label class="block text-sm font-bold text-brand-dark mb-1">رقم الهاتف</label>
+        <input id="fPhone" required type="tel" placeholder="مثال: 0990729959" class="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20">
+      </div>
+      <div>
+        <label class="block text-sm font-bold text-brand-dark mb-1">المنتج</label>
+        <select id="fProd" required class="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 bg-white"></select>
+      </div>
+      <div>
+        <label class="block text-sm font-bold text-brand-dark mb-1">الكمية</label>
+        <input id="fQty" required type="number" min="1" value="1" class="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20">
+      </div>
+      <div class="md:col-span-2">
+        <label class="block text-sm font-bold text-brand-dark mb-1">المدينة / العنوان</label>
+        <input id="fCity" required type="text" placeholder="مثال: أم درمان – الموردة" class="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20">
+      </div>
+      <div class="md:col-span-2">
+        <label class="block text-sm font-bold text-brand-dark mb-1">ملاحظات (اختياري)</label>
+        <textarea id="fNotes" rows="3" placeholder="نوع البشرة، طلب تغليف هدية، ..." class="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"></textarea>
+      </div>
+      <div class="md:col-span-2 flex flex-col sm:flex-row gap-3">
+        <button type="submit" class="btn-gold rounded-full px-8 py-3 flex-1 text-lg">إرسال الطلب عبر واتساب</button>
+        <a id="mailBtn" href="#" class="rounded-full px-8 py-3 text-center font-bold border-2 border-brand text-brand hover:bg-brand hover:text-white transition">إرسال عبر الإيميل</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ========== الفوتر ========== -->
+<footer class="bg-plum text-white/80 pt-14 pb-6">
+  <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-10">
+    <div>
+      <a href="#home" class="flex items-center gap-3 mb-4">
+        <img src="logo.png" alt="شعار الاسمرية" class="h-12 w-auto" onerror="this.style.display='none'">
+        <span class="text-gold font-extrabold text-xl">الاسمرية</span>
+      </a>
+      <p class="text-sm leading-7">منتجات طبيعية للعناية بالبشرة: صابون وخلطات تفتيح وتقشير بمكونات نقية.</p>
+    </div>
+    <div>
+      <h4 class="text-gold font-bold mb-4">روابط سريعة</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a class="hover:text-gold" href="#home">الرئيسية</a></li>
+        <li><a class="hover:text-gold" href="#products">منتجاتنا</a></li>
+        <li><a class="hover:text-gold" href="#why">لماذا نحن</a></li>
+        <li><a class="hover:text-gold" href="#reviews">آراء العملاء</a></li>
+        <li><a class="hover:text-gold" href="#order">اطلب الآن</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-gold font-bold mb-4">تواصل معنا</h4>
+      <ul class="space-y-3 text-sm">
+        <li>✉️ <a class="hover:text-gold" href="mailto:etimadademmokhter@gmail.com">etimadademmokhter@gmail.com</a></li>
+        <li>📞 <a class="hover:text-gold" dir="ltr" href="tel:+249990729959">0990729959</a></li>
+        <li>💬 <a class="hover:text-gold" href="https://wa.me/249990729959" target="_blank" rel="noopener">واتساب مباشر</a></li>
+        <li>📍 السودان – الخرطوم</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10 mt-10 pt-5 text-center text-xs text-white/50">
+    © <span id="yr">2026</span> الاسمرية للمنتجات الطبيعية. جميع الحقوق محفوظة.
+  </div>
+</footer>
+
+<a href="https://wa.me/249990729959" target="_blank" rel="noopener" aria-label="واتساب"
+   class="fixed bottom-5 left-5 z-40 w-14 h-14 rounded-full bg-green-500 text-white flex items-center justify-center shadow-xl hover:scale-110 transition text-2xl">💬</a>
+
+<script>
+  /* ====== إعدادات الشركة (عدّلها هنا) ====== */
+  const WHATSAPP = '249990729959';   // الصيغة الدولية بدون + أو أصفار
+  const EMAIL    = 'etimadademmokhter@gmail.com';
+
+  /* ====== المنتجات (عدّل الأسماء والأسعار والأحجام) ====== */
+  const PRODUCTS = [
+    { id:'whiten',  name:'صابون التفتيح بالكركم',   icon:'🧼', size:'قالب 100 جم', price:20, desc:'جوز الهند وزيت الزيتون مع الكركم وفيتامين E لتفتيح ولون موحّد.', grad:'from-gold-dark to-brand' },
+    { id:'rose',    name:'صابون الورد المرطّب',     icon:'🌹', size:'قالب 100 جم', price:20, desc:'بتلات الورد الطبيعي لتنظيف لطيف وترطيب ورائحة منعشة.',          grad:'from-brand to-brand-light' },
+    { id:'mask',    name:'خلطة التفتيح الطبيعية',   icon:'✨', size:'علبة 100 جم', price:20, desc:'ماسك طبيعي للوجه والجسم يمنح نضارة وإشراقاً.',                    grad:'from-brand-dark to-brand' },
+    { id:'scrub',   name:'مقشّر البشرة الطبيعي',    icon:'🌿', size:'علبة 150 جم', price:20, desc:'يزيل الخلايا الميتة بلطف ويترك البشرة ناعمة كالحرير.',            grad:'from-plum to-brand-dark' }
+  ];
+
+  const grid = document.getElementById('prodGrid');
+  const sel  = document.getElementById('fProd');
+
+  PRODUCTS.forEach(p => {
+    grid.insertAdjacentHTML('beforeend', `
+      <article class="card reveal bg-white rounded-2xl overflow-hidden border border-rose shadow-sm flex flex-col">
+        <div class="bg-gradient-to-br ${p.grad} h-36 flex items-center justify-center text-6xl">${p.icon}</div>
+        <div class="p-5 flex flex-col flex-1">
+          <h3 class="font-extrabold text-lg text-brand-dark">${p.name}</h3>
+          <p class="text-sm text-gray-500 mt-2 leading-7 flex-1">${p.desc}</p>
+          <div class="flex items-center justify-between mt-4 text-sm">
+            <span class="bg-rose text-brand-dark rounded-full px-3 py-1">${p.size}</span>
+            <span class="font-extrabold text-brand text-xl">${p.price} جنيه</span>
+          </div>
+          <button data-prod="${p.id}" class="order-btn btn-gold rounded-full py-3 mt-5">اطلب الآن</button>
+          <a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('مرحباً، أرغب بطلب: ' + p.name + ' (' + p.price + ' جنيه)')}"
+             target="_blank" rel="noopener" class="text-center text-sm text-brand hover:underline mt-3">أو اطلب عبر واتساب مباشرة</a>
+        </div>
+      </article>`);
+    sel.insertAdjacentHTML('beforeend', `<option value="${p.name}" data-id="${p.id}">${p.name} — ${p.price} جنيه</option>`);
+  });
+
+  /* "اطلب الآن": ينقل للنموذج ويختار المنتج تلقائياً */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.order-btn');
+    if (!b) return;
+    const opt = [...sel.options].find(o => o.dataset.id === b.dataset.prod);
+    if (opt) sel.value = opt.value;
+    document.getElementById('order').scrollIntoView({behavior:'smooth'});
+    setTimeout(() => document.getElementById('fName').focus({preventScroll:true}), 700);
+  });
+
+  function orderText(){
+    const g = id => document.getElementById(id).value.trim();
+    return `مرحباً الاسمرية للمنتجات الطبيعية 👋\nأرغب بطلب:\n` +
+           `• الاسم: ${g('fName')}\n• الهاتف: ${g('fPhone')}\n• المنتج: ${g('fProd')}\n` +
+           `• الكمية: ${g('fQty')}\n• العنوان: ${g('fCity')}\n` +
+           (g('fNotes') ? `• ملاحظات: ${g('fNotes')}\n` : '');
+  }
+
+  document.getElementById('orderForm').addEventListener('submit', e => {
+    e.preventDefault();
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(orderText())}`, '_blank');
+  });
+
+  document.getElementById('mailBtn').addEventListener('click', e => {
+    e.preventDefault();
+    if (!document.getElementById('orderForm').reportValidity()) return;
+    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('طلب منتجات')}&body=${encodeURIComponent(orderText())}`;
+  });
+
+  /* قائمة الجوال */
+  const mm = document.getElementById('mobileMenu');
+  document.getElementById('menuBtn').addEventListener('click', () => mm.classList.toggle('open'));
+  mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mm.classList.remove('open')));
+
+  /* ظهور تدريجي + عدّاد الأرقام */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('show'); io.unobserve(en.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const cio = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target, to = +el.dataset.to; let n = 0;
+      const step = Math.max(1, Math.ceil(to / 60));
+      const t = setInterval(() => { n = Math.min(to, n + step); el.textContent = n; if (n >= to) clearInterval(t); }, 25);
+      cio.unobserve(el);
+    });
+  }, {threshold:.5});
+  document.querySelectorAll('.count').forEach(c => cio.observe(c));
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
